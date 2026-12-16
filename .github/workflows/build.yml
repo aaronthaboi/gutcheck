@@ -1,0 +1,49 @@
+name: Build SUBCHOKE (Windows)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64
+
+      - name: Build (Release)
+        run: cmake --build build --config Release --parallel
+
+      - name: Unit tests (ceiling, clicks, latency, CPU, real-time safety...)
+        run: build\Release\subchoke_tests.exe
+
+      - name: pluginval (strictness 10)
+        shell: bash
+        run: |
+          curl -sSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip
+          7z x -y pluginval.zip -opluginval > /dev/null
+          ./pluginval/pluginval.exe --strictness-level 10 --validate-in-process --output-dir pluginval-log \
+            --validate "build/SubChoke_artefacts/Release/VST3/SUBCHOKE.vst3"
+
+      - name: Package
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp -r build/SubChoke_artefacts/Release/VST3/SUBCHOKE.vst3 dist/
+          cp build/Release/subchoke_render.exe dist/
+          cp docs/INSTALL-WINDOWS.txt dist/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SUBCHOKE-Windows
+          path: dist
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pluginval-log
+          path: pluginval-log
+          if-no-files-found: ignore

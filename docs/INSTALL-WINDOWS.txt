@@ -1,0 +1,58 @@
+SUBCHOKE - install on Windows + Ableton Live
+=============================================
+
+1. INSTALL THE PLUGIN
+   a. Close Ableton Live.
+   b. In this folder you'll see a folder called "SUBCHOKE.vst3". Right-click it -> Copy.
+   c. Open File Explorer, click in the address bar at the top, paste this and press Enter:
+          C:\Program Files\Common Files\VST3
+      (If the VST3 folder doesn't exist: go to C:\Program Files\Common Files, right-click ->
+       New -> Folder, name it VST3, open it.)
+   d. Right-click an empty spot -> Paste. Windows asks for administrator permission -> Continue.
+      You should now have  C:\Program Files\Common Files\VST3\SUBCHOKE.vst3
+
+2. MAKE ABLETON SEE IT
+   a. Open Ableton Live.
+   b. Options menu -> Settings (Live 12) / Preferences (Live 11). Or press Ctrl + comma.
+   c. Click the "Plug-Ins" tab on the left.
+   d. Turn ON "Use VST3 Plug-In System Folders".
+   e. Click "Rescan". Close the settings window.
+
+3. PUT IT ON YOUR GUITAR/BASS BUS
+   a. Select your guitar + bass tracks, press Ctrl + G to group them (or use an existing group/bus).
+   b. In the Browser on the left click "Plug-Ins" -> "VST3" -> "SubChoke" -> "SUBCHOKE".
+   c. Drag it onto the GROUP track (not one of the tracks inside it). Put it last in the chain.
+   d. The window opens. The "LATENCY" readout (top right) should say 0.04 ms in Live mode.
+      Click the wrench icon on the device title bar to reopen the window later.
+
+4. PLAY
+   - Play a palm-muted chug: the CHUG light flashes and the 808 comes in under it.
+   - Set NOTE to your low-string note (E for E standard, D for drop D, C for drop C...)
+     and OCTAVE 1 (E1 = 41 Hz). Drive is the big knob: automate it for the choke.
+   - SENS is the trigger threshold. If string noise sets off the 808, turn SENS up (towards
+     0 dB). If it misses quiet chugs, turn it down (towards -60 dB).
+   - Presets: top dropdown. SAVE stores your own (in Documents\SUBCHOKE Presets).
+
+5. MIDI (play the 808 note from a keyboard / footswitch)  - optional
+   a. Create a MIDI track (Ctrl + Shift + T).
+   b. On it set "MIDI From" = your keyboard/footswitch, Monitor = "In".
+   c. Set "MIDI To" = the group track with SUBCHOKE, then in the box underneath choose "SUBCHOKE".
+   d. In SUBCHOKE set NOTE SOURCE = MIDI (the last held key sets the 808 pitch) and/or
+      TRIGGER = MIDI or Both (keys trigger the 808 too).
+
+6. MIDI LEARN (map knobs to your controller)  - optional
+   Do step 5 first so MIDI reaches the plugin. Then right-click any knob/switch -> "MIDI Learn"
+   -> move a knob/fader on your controller. Right-click -> "Clear MIDI" to remove it.
+   (Ableton's own MIDI Map mode, Ctrl + M, also works on every SUBCHOKE parameter.)
+
+7. KICK SIDECHAIN (duck the 808 when the kick hits)  - optional, Live 11.1 or newer
+   a. On the SUBCHOKE device in Ableton, click the small triangle at the left of its title bar
+      to unfold the side panel and switch "Sidechain" ON.
+   b. In "Audio From" choose your kick track.
+   c. Turn up KICK DUCK in the plugin (6-12 dB is a good start), DUCK REL sets the recovery.
+
+LATENCY MODE
+   Live (default): 0 to 0.08 ms latency. Use this when playing live.
+   Studio: linear-phase oversampling (~1-1.4 ms) and the optional "Track" note source
+   (follows the pitch of your low string, adds ~70 ms). Ableton compensates automatically,
+   but don't use Studio while monitoring live.
